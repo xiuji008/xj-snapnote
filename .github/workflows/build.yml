@@ -42,7 +42,8 @@ jobs:
             release/*.exe.blockmap
           if-no-files-found: error
 
-      - name: Publish GitHub Release
+      # 推送 v* 标签：发布正式版 Release，自动附带安装包
+      - name: Publish versioned Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
@@ -50,3 +51,21 @@ jobs:
             release/*.exe
             release/*.exe.blockmap
           generate_release_notes: true
+
+      # 推送主分支或手动触发：自动发布/更新 latest 预发布 Release，免手打标签
+      - name: Publish latest prerelease
+        if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $tag = 'latest'
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release delete $tag --yes --cleanup-tag
+          }
+          $files = @(Get-ChildItem -Path 'release/*.exe', 'release/*.exe.blockmap' -File | ForEach-Object { $_.FullName })
+          if ($files.Count -eq 0) { throw 'No installer files found in release/' }
+          $sha = $env:GITHUB_SHA.Substring(0, 7)
+          $notes = "自动构建：master @ $sha。这是最新开发版安装包；正式版见 v* 标签的 Release。"
+          gh release create $tag --prerelease --title 'SnapNote 最新构建 (latest)' --notes $notes @files

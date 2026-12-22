@@ -63,12 +63,13 @@ npm run package   # 构建并用 electron-builder 产出 Windows NSIS 安装包
 
 首版未配置代码签名，`package.json` 已设置 `win.signAndEditExecutable: false`，避免 electron-builder 下载 `winCodeSign` 时因 Windows 软链接权限不足而失败；代价是不会用 rcedit 写入 exe 图标/元数据。需要签名或写入图标时，请以管理员身份运行（或开启 Windows 开发者模式）并改回该选项。
 
-### GitHub 自动打包
+### GitHub 自动打包与发布
 
-[`.github/workflows/build.yml`](./.github/workflows/build.yml) 配置了 `windows-latest` 上的自动打包流程（`npm ci` → `npm run build` → `electron-builder --win`），触发方式：
+[`.github/workflows/build.yml`](./.github/workflows/build.yml) 配置了 `windows-latest` 上的自动打包与发布流程（`npm ci` → `npm run build` → `electron-builder --win`），无需手动在本地打包或上传：
 
-- 推送到 `main` / `master`、提交 Pull Request，或在 Actions 页面手动运行 `workflow_dispatch`：构建结果作为 `SnapNote-windows-x64` 制品上传，在对应运行记录的 **Artifacts** 中下载安装包。
-- 推送 `v*` 标签（如 `v0.1.0`）：除制品外，还会自动创建 GitHub Release 并把 `SnapNote Setup x.y.z.exe` 附到发布页。
+- 推送到 `master` / `main`，或在 Actions 页面手动运行 `workflow_dispatch`：自动构建并更新 `latest` 预发布 Release，把最新的 `SnapNote Setup x.y.z.exe` 附到发布页，可直接从仓库首页右侧 **Releases** 下载；同时上传 `SnapNote-windows-x64` 制品。
+- 推送 `v*` 标签（如 `v0.1.0`）：发布对应的正式版 Release，自动附带安装包并生成发布说明。
+- 提交 Pull Request：仅做构建校验并上传制品，不发布 Release。
 
 流程无需配置代码签名密钥；若要启用签名，需在仓库 Secrets 中添加证书并调整 `package.json` 的 `win.signAndEditExecutable`。
 
