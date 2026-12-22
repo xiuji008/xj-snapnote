@@ -45,6 +45,7 @@
       "package.json"
     ],
     "icon": "src/assets/icon.png",
+    "publish": null,
     "win": {
       "target": "nsis",
       "icon": "src/assets/icon.ico",
