@@ -1,0 +1,54 @@
+{
+  "name": "snapnote",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SnapNote - 给 AI 看的截图标注工具",
+  "main": "src/main/index.cjs",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:vite\" \"npm:dev:electron\"",
+    "dev:vite": "vite --host 127.0.0.1",
+    "dev:electron": "wait-on http://127.0.0.1:5173 && electron src/main/index.cjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "npm run typecheck && vite build",
+    "package": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "konva": "^9.3.20",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-konva": "^19.0.10",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "concurrently": "^9.1.2",
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.snapnote.desktop",
+    "productName": "SnapNote",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "src/main/**/*",
+      "src/preload/**/*",
+      "src/assets/**/*",
+      "package.json"
+    ],
+    "icon": "src/assets/icon.png",
+    "win": {
+      "target": "nsis",
+      "icon": "src/assets/icon.ico",
+      "signAndEditExecutable": false
+    }
+  }
+}

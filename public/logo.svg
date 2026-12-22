@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-0.00 -0.00 100.00 100.00" width="100" height="100" role="img">
+<polygon points="5.000,5.000 95.000,5.000 95.000,42.500 62.500,42.500 50.000,30.000 37.500,42.500 5.000,42.500" fill="#211E1B" stroke="none" stroke-width="2"/>
+<polygon points="5.000,57.500 37.500,57.500 50.000,70.000 62.500,57.500 95.000,57.500 95.000,95.000 5.000,95.000" fill="#B4472E" stroke="none" stroke-width="2"/>
+<circle cx="50.000" cy="50.000" r="5.625" fill="#D9963F" stroke="none" stroke-width="2"/>
+</svg>
